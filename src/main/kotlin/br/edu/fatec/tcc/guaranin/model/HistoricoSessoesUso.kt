@@ -3,6 +3,7 @@ package br.edu.fatec.tcc.guaranin.model
 import jakarta.persistence.*
 
 @Entity
+@Table(name = "tb_historico_sessoes_uso")
 class HistoricoSessoesUso(
     @Id
     @Column(name = "id", nullable = false)
