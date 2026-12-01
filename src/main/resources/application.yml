@@ -39,7 +39,6 @@ server:
 
 jwt:
   secret: ${JWT_SECRET:CHAVE_DE_TESTES}
-  expiration: ${JWT_EXPIRATION:604800000}
   accessTokenTimeoutSeconds: ${JWT_ACCESS_TOKEN_TIMEOUT_SECONDS:900}
   refreshTokenTimeoutDays: ${JWT_REFRESH_TOKEN_TIMEOUT_DAYS:15}
 
