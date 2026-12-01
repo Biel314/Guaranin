@@ -37,4 +37,6 @@ class AuthService(
             token = jwtService.gerarToken(usuario)
         )
     }
+    
+    fun logoff() {}
 }
