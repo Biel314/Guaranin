@@ -18,6 +18,10 @@ class RefreshToken(
     @Column(name = "id_dispositivo", nullable = false)
     var idDispositivo: UUID? = null,
     
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario")
+    var usuario: Usuario,
+    
     @Column(name = "hash_token", nullable = false)
     @Size(min = 64, max = 64, message = "Criptografia deve ter 64 caracteres")
     var hashToken: String,
@@ -32,5 +36,4 @@ class RefreshToken(
     var revogadoEm: LocalDateTime? = null
 
 ) {
-    constructor() : this(null, null, "h1", LocalDateTime.now(), LocalDateTime.now(), null)
 }

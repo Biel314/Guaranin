@@ -16,7 +16,7 @@ class JwtService(
             .withSubject(usuario.id.toString())
             .withClaim("email", usuario.email)
             .withExpiresAt(
-                Instant.now().plusSeconds(2)
+                Instant.now().plusSeconds(900)
             )
             .sign(
                 Algorithm.HMAC256(jwtConfig.secret)
