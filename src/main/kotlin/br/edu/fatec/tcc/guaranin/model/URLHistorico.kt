@@ -20,7 +20,12 @@ import java.util.*
  * @see UsuarioURL
  */
 @Entity
-@Table(name = "tb_url_historico")
+@Table(
+    name = "tb_url_historico",
+    indexes = [
+        Index(name = "idx_url_historico_by_usuario_url", columnList = "id_usuario_url"),
+    ]
+)
 class URLHistorico(
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)

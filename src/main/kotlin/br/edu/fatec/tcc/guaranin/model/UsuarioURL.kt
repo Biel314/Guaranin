@@ -17,7 +17,12 @@ import java.util.*
  * @property tempoAtivo tempo total ativo em segundos.
  */
 @Entity
-@Table(name = "tb_usuario_url")
+@Table(
+    name = "tb_usuario_url",
+    indexes = [
+        Index(name = "idx_usuario_url_by_usuario", columnList = "id_usuario"),
+    ]
+)
 class UsuarioURL(
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)

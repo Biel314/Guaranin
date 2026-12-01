@@ -6,6 +6,7 @@ import jakarta.persistence.FetchType
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
+import jakarta.persistence.Index
 import jakarta.persistence.JoinColumn
 import jakarta.persistence.ManyToOne
 import jakarta.persistence.OneToOne
@@ -15,7 +16,13 @@ import java.time.LocalDateTime
 import java.util.UUID
 
 @Entity
-@Table(name = "tb_aplicativo_historico")
+@Table(
+    name = "tb_aplicativo_historico",
+    indexes = [
+        Index(name = "idx_aplicativo_historico_by_usuario_aplicativo", columnList = "id_usuario_aplicativo"),
+        Index(name = "idx_aplicativo_historico_by_data_hora_acesso", columnList = "data_hora_acesso"),
+    ]
+)
 class AplicativoHistorico (
     @Id
     @Column(name="id_aplicativo_historico", nullable = false)
