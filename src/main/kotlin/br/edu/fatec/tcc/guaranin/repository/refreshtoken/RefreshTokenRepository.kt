@@ -9,12 +9,12 @@ import br.edu.fatec.tcc.guaranin.model.RefreshToken
 @Repository
 interface RefreshTokenRepository : JpaRepository<RefreshToken, UUID> {
 
-    fun findByHash(
+    fun findByHashToken(
         hashToken: String
-    ): Optional<RefreshToken> 
-    
+    ): Optional<RefreshToken>
+
     fun findAllByUsuarioId(
         usuarioId: UUID
     ): List<RefreshToken>
-        
+
 }

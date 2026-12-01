@@ -2,6 +2,8 @@ package br.edu.fatec.tcc.guaranin.service.auth
 
 import br.edu.fatec.tcc.guaranin.dto.auth.LoginRequestDTO
 import br.edu.fatec.tcc.guaranin.dto.auth.LoginResponseDTO
+import br.edu.fatec.tcc.guaranin.dto.auth.RefreshTokenRequestDTO
+import br.edu.fatec.tcc.guaranin.dto.auth.RefreshTokenResponseDTO
 import br.edu.fatec.tcc.guaranin.exception.security.CredenciaisInvalidasException
 import br.edu.fatec.tcc.guaranin.exception.usuario.UsuarioNotFoundException
 import br.edu.fatec.tcc.guaranin.repository.usuario.UsuarioRepository
@@ -12,6 +14,7 @@ import br.edu.fatec.tcc.guaranin.model.RefreshToken
 import br.edu.fatec.tcc.guaranin.model.Usuario
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Service
+import org.springframework.beans.factory.annotation.Value
 import java.util.UUID
 import java.time.LocalDateTime
 
@@ -21,7 +24,13 @@ class AuthService(
     private val passwordEncoder: PasswordEncoder,
     private val refreshTokenRepository: RefreshTokenRepository,
     private val tokenHashService: TokenHashService,
-    private val jwtService: JwtService
+    private val jwtService: JwtService,
+
+    @Value("${jwt.refreshTokenTimeoutDays}")
+    private val refreshTokenTimeoutDays: Long,
+
+    @Value("${jwt.accessTokenTimeoutSeconds}")
+    private val accessTokenTimeoutSeconds: Long
 ) {
     private fun validarSenha(usuario: Usuario, dto: LoginRequestDTO) {
         if (
@@ -46,7 +55,7 @@ class AuthService(
                 idDispositivo = UUID.randomUUID(),
                 hashToken = hash,
                 criadoEm = LocalDateTime.now(),
-                expiraEm = LocalDateTime.now().plusDays(15),
+                expiraEm = LocalDateTime.now().plusDays(refreshTokenTimeoutDays),
                 revogadoEm = null
             )
         )
@@ -74,7 +83,55 @@ class AuthService(
         return LoginResponseDTO(
             accessToken = accessToken,
             refreshToken = refreshToken,
-            expiraEm = 900L
+            expiraEm = accessTokenTimeoutSeconds
+        )
+    }
+
+    private fun verificarRefreshToken(refreshToken: RefreshToken) {
+
+        if (
+            refreshToken.revogadoEm != null
+        ) {
+            throw CredenciaisInvalidasException()
+        }
+
+        if (
+            refreshToken.expiraEm.isBefore(
+                LocalDateTime.now()
+            )
+        ) {
+            throw CredenciaisInvalidasException()
+        }
+
+    }
+
+    fun refresh(
+        dto: RefreshTokenRequestDTO
+    ): RefreshTokenResponseDTO {
+
+        val hash =
+            tokenHashService.hashToken(
+                dto.refreshToken
+            )
+
+        val refreshToken =
+            refreshTokenRepository
+                .findByHashToken(hash)
+                .orElseThrow {
+                    CredenciaisInvalidasException()
+                }
+
+        verificarRefreshToken(refreshToken)
+
+        val accessToken =
+            jwtService.gerarToken(
+                refreshToken.usuario
+            )
+
+
+        return RefreshTokenResponseDTO(
+            accessToken = accessToken,
+            expiraEm = accessTokenTimeoutSeconds
         )
     }
 

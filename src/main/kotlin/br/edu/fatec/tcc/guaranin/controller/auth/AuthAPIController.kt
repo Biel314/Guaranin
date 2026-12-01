@@ -2,6 +2,8 @@ package br.edu.fatec.tcc.guaranin.controller.auth
 
 import br.edu.fatec.tcc.guaranin.dto.auth.LoginRequestDTO
 import br.edu.fatec.tcc.guaranin.dto.auth.LoginResponseDTO
+import br.edu.fatec.tcc.guaranin.dto.auth.RefreshTokenResponseDTO
+import br.edu.fatec.tcc.guaranin.dto.auth.RefreshTokenRequestDTO
 import br.edu.fatec.tcc.guaranin.service.auth.AuthService
 import jakarta.validation.Valid
 import org.springframework.web.bind.annotation.PostMapping
@@ -56,4 +58,74 @@ class AuthAPIController(
     ): LoginResponseDTO {
         return authService.login(dto)
     }
+
+
+    @PostMapping("/refresh")
+    @Operation(
+        summary = "Renova um access token",
+        description = """
+            Recebe um refresh token válido e gera um novo access token
+            sem exigir que o usuário informe novamente suas credenciais.
+        """
+    )
+    @ApiResponses(
+        value = [
+            ApiResponse(
+                responseCode = "200",
+                description = "Access token renovado com sucesso",
+                content = [
+                    Content(
+                        schema = Schema(
+                            implementation = RefreshTokenResponseDTO::class
+                        )
+                    )
+                ]
+            ),
+
+            ApiResponse(
+                responseCode = "400",
+                description = "Refresh token inválido",
+                content = [
+                    Content(
+                        schema = Schema(
+                            implementation = ApiErrorDTO::class
+                        )
+                    )
+                ]
+            ),
+
+            ApiResponse(
+                responseCode = "401",
+                description = "Refresh token expirado ou revogado",
+                content = [
+                    Content(
+                        schema = Schema(
+                            implementation = ApiErrorDTO::class
+                        )
+                    )
+                ]
+            ),
+
+            ApiResponse(
+                responseCode = "500",
+                description = "Erro interno",
+                content = [
+                    Content(
+                        schema = Schema(
+                            implementation = ApiErrorDTO::class
+                        )
+                    )
+                ]
+            )
+        ]
+    )
+    fun refresh(
+        @Valid
+        @RequestBody
+        dto: RefreshTokenRequestDTO
+    ): RefreshTokenResponseDTO {
+
+        return authService.refresh(dto)
+    }
+
 }
