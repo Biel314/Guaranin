@@ -32,10 +32,10 @@ class AuthService(
         ) {
             throw CredenciaisInvalidasException()
         }
- 
+
 
     }
-    
+
     private fun salvarRefreshToken(usuario: Usuario, refreshToken: String) {
         val hash =
             tokenHashService.hashToken(refreshToken)
@@ -60,15 +60,15 @@ class AuthService(
             .orElseThrow {
                 UsuarioNotFoundException()
             }
-            
+
         validarSenha(usuario, dto)
-       
+
         val accessToken =
             jwtService.gerarToken(usuario)
-            
+
         val refreshToken =
             UUID.randomUUID().toString()
-            
+
         salvarRefreshToken(usuario, refreshToken)
 
         return LoginResponseDTO(
@@ -77,6 +77,6 @@ class AuthService(
             expiraEm = 900L
         )
     }
-    
+
     fun logoff() {}
 }
