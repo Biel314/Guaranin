@@ -1,5 +1,8 @@
 package br.edu.fatec.tcc.guaranin.model
 
+import br.edu.fatec.tcc.guaranin.validation.RegexPatterns
+import br.edu.fatec.tcc.guaranin.validation.usuario.ValidEmail
+import br.edu.fatec.tcc.guaranin.validation.usuario.ValidSenha
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
 import jakarta.persistence.*
@@ -12,30 +15,53 @@ import java.util.*
 /**
  * Entidade JPA que representa um usuário no sistema Guaranin.
  *
- * @property id UUID gerado automaticamente.
- * @property apelido Apelido do usuário (máx 26 chars).
- * @property email E-mail único (utilizado como login).
- * @property password Senha (write-only).
- * @property mascote Mascote vinculado.
- * @property metas Metas do usuário.
- * @property historicoSesses Histórico de sessões de uso.
+ * O e-mail é único e usado como credencial de login. A senha é write-only
+ * e não é serializada nas respostas JSON. As validações de apelido, e-mail
+ * e senha reutilizam os padrões definidos em [RegexPatterns] e as restrições
+ * [ValidEmail] e [ValidSenha].
+ *
+ * @property id identificador único do usuário, gerado automaticamente.
+ * @property mascotes mascotes associados ao usuário.
+ * @property apelido apelido do usuário, com 3 a 26 caracteres.
+ * @property email e-mail único do usuário, usado como login.
+ * @property password senha de acesso, write-only, com 8 a 72 caracteres.
+ * @property usuarioURLs URLs monitoradas associadas ao usuário.
+ * @property login alias de conveniência para [email], ignorado no JSON.
  */
 @Entity
-@Table(name = "tb_usuario")
-open class Usuario(
+@Table(
+    name = "tb_usuario",
+    indexes = [
+        Index(name = "idx_usuario_by_email", columnList = "email", unique = true),
+    ]
+)
+class Usuario(
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "id_usuario", nullable = false)
     var id: UUID? = null,
 
+    @OneToMany(
+        mappedBy = "usuario",
+        fetch = FetchType.LAZY,
+        cascade = [CascadeType.REMOVE],
+        orphanRemoval = true
+    )
+    var mascotes: MutableList<Mascote> = mutableListOf(),
+
     @Column(length = 26)
     @field:NotBlank(message = "O Nome de Usuário é obrigatório")
-    @field:Size(max = 26, message = "O login deve ter no máximo 26 caracteres")
+    @field:Size(min = 3, max = 26, message = "O apelido deve ter entre 3 e 26 caracteres")
+    @field:Pattern(
+        regexp = RegexPatterns.USUARIO,
+        message = "O apelido deve conter apenas letras, números, ponto, sublinhado e hífen, com 3 a 26 caracteres"
+    )
     var apelido: String = "",
 
     @Column(nullable = false, unique = true, length = 254)
     @field:NotBlank(message = "O e-mail é obrigatório")
-    @field:Email(regexp = "\\w+@\\w+\\.\\w+", message = "Formato de e-mail inválido")
+    @field:ValidEmail
+    @field:Email
     @field:Size(max = 254, message = "O e-mail deve ter no máximo 254 caracteres")
     var email: String = "",
 
@@ -43,10 +69,7 @@ open class Usuario(
     @Column(nullable = false, length = 255)
     @field:NotBlank(message = "A senha é obrigatória")
     @field:Size(min = 8, max = 72, message = "A senha deve ter entre 8 e 72 caracteres")
-    @field:Pattern(
-        regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,72}$",
-        message = "A senha deve ter entre 8 e 72 caracteres e conter ao menos uma letra maiúscula, uma minúscula, um número e um caractere especial"
-    )
+    @field:ValidSenha
     var password: String = "",
 
     // TODO External Connections
@@ -62,8 +85,13 @@ open class Usuario(
     @OneToMany(mappedBy = "usuario", cascade = [(CascadeType.ALL)], fetch = FetchType.LAZY)
     val usuarioURLs: MutableList<UsuarioURL> = mutableListOf()
 ) {
-    constructor() : this(null, "", "", "", mutableListOf())
+    // Adicionei mutableListOf() dos mascotes ao construtor
+    constructor() : this(null, mutableListOf(), "", "", "", mutableListOf())
 
+    /**
+     * Alias de conveniência para [email], usado como login.
+     * Ignorado na serialização JSON.
+     */
     @get:JsonIgnore
     var login: String
         get() = this.email
