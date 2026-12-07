@@ -34,6 +34,8 @@ interface MascoteRepository : JpaRepository<Mascote, UUID> {
 
     fun findByEstado(estado: Estado): Optional<Mascote>
 
+    fun findAllByEstadoNot(morto: Estado, pageable: Pageable): Page<Mascote>
+
     fun findByEstadoNot(morto: Estado): Optional<Mascote>
 
     fun findByUsuarioIdAndEstadoNot(usuarioId: UUID, morto: Estado): Optional<Mascote>
