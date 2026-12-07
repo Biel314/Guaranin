@@ -56,22 +56,6 @@ class AplicativoHistoricoService(
 
     private val LIMITE_DIAS_HISTORICO: Long = 90L
 
-    private fun isDebugMode(): Boolean {
-
-        println("DEBUG ENABLED = ${debugConfig.enabled}")
-        println("ADMIN CONFIG = ${debugConfig.adminUserId}")
-        println("TOKEN USER = ${securityService.getUsuarioLogadoId()}")
-
-        val result =
-            debugConfig.enabled &&
-                    securityService.getUsuarioLogadoId() ==
-                    UUID.fromString(debugConfig.adminUserId)
-
-        println("IS DEBUG = $result")
-
-        return result
-    }
-
     private fun validarDonoDoHistorico(historicoId: UUID) {
 
         val usuarioId =
@@ -156,7 +140,8 @@ class AplicativoHistoricoService(
      * @param pageable parâmetros de paginação e ordenação.
      * @return página contendo os registros encontrados.
      */
-    private fun findAll(
+    // só para admins
+    private fun findAllAdmin(
         pageable: Pageable
     ): Page<AplicativoHistoricoResponseDTO> {
 
@@ -171,29 +156,25 @@ class AplicativoHistoricoService(
     ): Page<AplicativoHistoricoResponseDTO> {
         val usuarioId = securityService.getUsuarioLogadoId()
 
-        if (isDebugMode()) {
-            return findAll(pageable)
-        }
-
-        return aplicativoHistoricoRepository.
-                findAllByUsuarioAplicativoUsuarioId(
-                    usuarioId,
-                    pageable
-                )
-        .map(aplicativoHistoricoMapper::toResponseDTO)
+        return aplicativoHistoricoRepository.findAllByUsuarioAplicativoUsuarioId(
+            usuarioId,
+            pageable
+        )
+            .map(aplicativoHistoricoMapper::toResponseDTO)
     }
 
-    fun findHistoricoById(
+    private fun findByHistoricoId(
+        historicoId: UUID
+    ): AplicativoHistorico {
+        return aplicativoHistoricoRepository
+            .findById(historicoId)
+            .orElseThrow { AplicativoHistoricoNotFoundException() }
+    }
+
+    fun findByHistoricoIdAdmin(
         historicoId: UUID
     ): AplicativoHistoricoResponseDTO {
-        if (!isDebugMode()) {
-            validarDonoDoHistorico(historicoId)
-        }
-
-        val historico = aplicativoHistoricoRepository
-                            .findById(historicoId)
-            .orElseThrow{ AplicativoHistoricoNotFoundException() }
-
+        val historico = findByHistoricoId(historicoId)
 
         return aplicativoHistoricoMapper
             .toResponseDTO(
@@ -201,20 +182,40 @@ class AplicativoHistoricoService(
             )
     }
 
+    fun findByUsuarioIdAndHistoricoId(
+        historicoId: UUID
+    ): AplicativoHistoricoResponseDTO {
+        validarDonoDoHistorico(historicoId)
+
+        val historico = findByHistoricoId(historicoId)
+
+        return aplicativoHistoricoMapper
+            .toResponseDTO(
+                historico
+            )
+    }
+
+    // busca todos os historicos por nome de aplicativo
+    fun findAllByNomeContainingIgnoreCaseAdmin(
+        nome: String,
+        pageable: Pageable
+    ): Page<AplicativoHistoricoResponseDTO> {
+        return aplicativoHistoricoRepository
+            .findAllByUsuarioAplicativoAplicativoMonitoradoNomeContainingIgnoreCase(
+                nome,
+                pageable
+            )
+            .map(aplicativoHistoricoMapper::toResponseDTO)
+
+    }
+
+
     // busca todos os históricos por nome do aplicativo
     fun findAllByNomeContainingIgnoreCase(
         nome: String,
         pageable: Pageable
     ): Page<AplicativoHistoricoResponseDTO> {
         val usuarioId = securityService.getUsuarioLogadoId()
-
-        if (isDebugMode()) {
-            return aplicativoHistoricoRepository
-                .findAllByUsuarioAplicativoAplicativoMonitoradoNomeContainingIgnoreCase(
-                    nome,
-                    pageable)
-                .map(aplicativoHistoricoMapper::toResponseDTO)
-        }
 
         return aplicativoHistoricoRepository
             .findAllByUsuarioAplicativoUsuarioIdAndUsuarioAplicativoAplicativoMonitoradoNomeContainingIgnoreCase(
@@ -225,20 +226,24 @@ class AplicativoHistoricoService(
             .map(aplicativoHistoricoMapper::toResponseDTO)
     }
 
+    fun findAllByPacoteIgnoreCaseAdmin(
+        pacote: String,
+        pageable: Pageable
+    ): Page<AplicativoHistoricoResponseDTO> {
+        return aplicativoHistoricoRepository
+            .findAllByUsuarioAplicativoAplicativoMonitoradoPacoteIgnoreCase(
+                pacote,
+                pageable
+            )
+            .map(aplicativoHistoricoMapper::toResponseDTO)
+
+    }
+
     // busca todos os históricos por pacote
     fun findAllByPacoteIgnoreCase(
         pacote: String,
         pageable: Pageable
     ): Page<AplicativoHistoricoResponseDTO> {
-
-        if (isDebugMode()) {
-            return aplicativoHistoricoRepository
-                .findAllByUsuarioAplicativoAplicativoMonitoradoPacoteIgnoreCase(
-                    pacote,
-                    pageable
-                )
-                .map(aplicativoHistoricoMapper::toResponseDTO)
-        }
 
         val usuarioId = securityService.getUsuarioLogadoId()
 
@@ -336,11 +341,11 @@ class AplicativoHistoricoService(
         val usuarioId = securityService.getUsuarioLogadoId()
 
         val historico =
-                    aplicativoHistoricoRepository
-                        .findTopByUsuarioAplicativoUsuarioIdOrderByDataHoraAcessoDesc(
-                            usuarioId
-                        )
-                        ?: throw AplicativoHistoricoNotFoundException()
+            aplicativoHistoricoRepository
+                .findTopByUsuarioAplicativoUsuarioIdOrderByDataHoraAcessoDesc(
+                    usuarioId
+                )
+                ?: throw AplicativoHistoricoNotFoundException()
         return aplicativoHistoricoMapper.toResponseDTO(historico)
     }
 }

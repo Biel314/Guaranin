@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: guaranin
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:guaranin}?createDatabaseIfNotExist=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  web:
+    resources:
+      static-locations: classpath:/static/
+
+  thymeleaf:
+    cache: false
+
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
+
+server:
+  address: ${SERVER_ADDRESS:0.0.0.0}
+  port: ${SERVER_PORT:8080}
+
+security:
+  apikey:
+    enabled: true
+    value: ${API_KEY:GUARANIN_LOCAL}
+
+jwt:
+  secret: ${JWT_SECRET:CHAVE_DE_TESTES}
+  accessTokenTimeoutSeconds: ${JWT_ACCESS_TOKEN_TIMEOUT_SECONDS:900}
+  refreshTokenTimeoutDays: ${JWT_REFRESH_TOKEN_TIMEOUT_DAYS:15}
+
+debug:
+  enabled: ${DEBUG_ENABLED:true}
+  admin-user-id: ${DEBUG_ADMIN_USER_ID:c321dfde-0fe8-4ec0-b052-a819b4f4d64d}

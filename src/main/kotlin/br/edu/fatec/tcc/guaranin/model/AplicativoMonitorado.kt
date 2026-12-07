@@ -5,12 +5,19 @@ import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
+import jakarta.persistence.Index
 import jakarta.validation.constraints.Size
 import jakarta.persistence.Table
 import java.util.UUID
 
 @Entity
-@Table(name = "tb_aplicativo_monitorado")
+@Table(
+    name = "tb_aplicativo_monitorado",
+    indexes = [
+        Index(name = "idx_aplicativo_monitorado_by_pacote", columnList = "pacote"),
+        Index(name = "idx_aplicativo_monitorado_by_padrao", columnList = "padrao"),
+    ]
+)
 class AplicativoMonitorado (
     @Id
     @Column(name="id_aplicativo_monitorado", nullable = false)

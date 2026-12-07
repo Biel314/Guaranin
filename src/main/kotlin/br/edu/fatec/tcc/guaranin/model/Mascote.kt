@@ -8,7 +8,12 @@ import java.time.LocalDate
 import java.util.UUID
 
 @Entity
-@Table(name = "tb_mascote")
+@Table(
+    name = "tb_mascote",
+    indexes = [
+        Index(name = "idx_mascote_by_usuario", columnList = "id_usuario"),
+    ]
+)
 class Mascote(
     @Id
     @Column(name = "id_mascote", nullable = false)

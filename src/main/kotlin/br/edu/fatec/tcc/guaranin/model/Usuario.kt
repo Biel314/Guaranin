@@ -29,7 +29,12 @@ import java.util.*
  * @property login alias de conveniência para [email], ignorado no JSON.
  */
 @Entity
-@Table(name = "tb_usuario")
+@Table(
+    name = "tb_usuario",
+    indexes = [
+        Index(name = "idx_usuario_by_email", columnList = "email", unique = true),
+    ]
+)
 class Usuario(
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
