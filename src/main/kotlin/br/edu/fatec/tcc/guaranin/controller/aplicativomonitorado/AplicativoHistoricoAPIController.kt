@@ -35,7 +35,10 @@ import java.util.*
  */
 @RestController
 @RequestMapping("/api/v1/historicos-aplicativos")
-@Tag(name = "Historicos de Uso dos Aplicativos", description = "Operações REST para gerenciamento de AplicatioHistorico")
+@Tag(
+    name = "Historicos de Uso dos Aplicativos",
+    description = "Operações REST para gerenciamento de AplicatioHistorico"
+)
 class AplicativoHistoricoAPIController(
     private val aplicativoHistoricoService: AplicativoHistoricoService
 ) {
@@ -84,7 +87,7 @@ class AplicativoHistoricoAPIController(
         )
         @PathVariable historicoId: UUID
     ): AplicativoHistoricoResponseDTO {
-        return aplicativoHistoricoService.findHistoricoById(historicoId)
+        return aplicativoHistoricoService.findByUsuarioIdAndHistoricoId(historicoId)
     }
 
     /**
