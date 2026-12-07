@@ -24,7 +24,7 @@ import java.time.LocalDate
 import java.util.*
 
 /**
- * Serviço de regras de negócio para [Usuario] (CRUD).
+ * Serviço de regras de negócio para [Mascote] (CRUD).
  */
 @Service
 class MascoteService(
@@ -34,22 +34,6 @@ class MascoteService(
     private val securityService: SecurityService,
     private val debugConfig: DebugConfig,
 ) {
-    private fun isDebugMode(): Boolean {
-
-        println("DEBUG ENABLED = ${debugConfig.enabled}")
-        println("ADMIN CONFIG = ${debugConfig.adminUserId}")
-        println("TOKEN USER = ${securityService.getUsuarioLogadoId()}")
-
-        val result =
-            debugConfig.enabled &&
-                    securityService.getUsuarioLogadoId() ==
-                    UUID.fromString(debugConfig.adminUserId)
-
-        println("IS DEBUG = $result")
-
-        return result
-    }
-
     private fun getUsuarioId(mascote: Mascote): UUID {
         val usuarioid = mascote.usuario?.id
             ?: throw IllegalStateException(
@@ -65,6 +49,8 @@ class MascoteService(
         )
     }
 
+    // somente para administradores
+    // pega um mascote por id
     @Transactional(readOnly = true)
     fun findById(id: UUID): MascoteResponseDTO {
         val mascote = mascoteRepository.findById(id)
@@ -82,11 +68,6 @@ class MascoteService(
     fun findAllByUsuarioIdAndNomeContainingIgnoreCase(nome: String, pageable: Pageable): Page<MascoteResponseDTO> {
         val usuarioId = securityService.getUsuarioLogadoId()
 
-        if (isDebugMode()) {
-            return mascoteRepository.findAllByNomeContainingIgnoreCase(nome, pageable)
-                .map { mascoteMapper.toResponseDTO(it) }
-        }
-
         return mascoteRepository.findAllByUsuarioIdAndNomeContainingIgnoreCase(usuarioId, nome, pageable)
             .map { mascoteMapper.toResponseDTO(it) }
     }
@@ -96,10 +77,6 @@ class MascoteService(
         pageable: Pageable
     ): Page<MascoteResponseDTO> {
         val usuarioId = securityService.getUsuarioLogadoId()
-
-        if (isDebugMode()) {
-            return findAll(pageable)
-        }
 
         val mascotes = mascoteRepository
             .findByUsuarioId(usuarioId, pageable)
@@ -112,32 +89,48 @@ class MascoteService(
     }
 
     // serve somente para administradores
+    // pega todos os mascotes de todos os usuarios
     @Transactional(readOnly = true)
     fun findAll(pageable: Pageable): Page<MascoteResponseDTO> {
         return mascoteRepository.findAll(pageable)
             .map { mascoteMapper.toResponseDTO(it) }
     }
 
+    // serve somente para administradores
+    // pega todos os mascotes VIVOS de todos os usuarios
+    @Transactional(readOnly = true)
+    fun findAllByEstadoVivo(pageable: Pageable): Page<MascoteResponseDTO> {
+        return mascoteRepository.findAllByEstadoNot(
+            Estado.MORTO,
+            pageable
+        )
+            .map { mascoteMapper.toResponseDTO(it) }
+    }
+
     @Transactional
-    fun findByIdAndEstado(): MascoteResponseDTO {
+    fun findByUsuarioIdAndEstadoSaudavel(): MascoteResponseDTO {
         val usuarioId = securityService.getUsuarioLogadoId()
 
         securityService.validarUsuario(usuarioId)
 
-        if (isDebugMode()) {
-            return mascoteMapper.toResponseDTO(
-                mascoteRepository.findByEstadoNot(
-                    Estado.MORTO
-                ).orElseThrow { MascoteNotFoundException() }
-            )
-        }
-
         return mascoteMapper.toResponseDTO(
-            mascoteRepository.findByUsuarioIdAndEstado(
+            mascoteRepository.findByUsuarioIdAndEstadoNot(
                 usuarioId,
-                Estado.SAUDAVEL
+                Estado.MORTO
             ).orElseThrow { MascoteNotFoundException() }
         )
+    }
+
+    // cemiterio administrativo
+    @Transactional(readOnly = true)
+    fun findAllByEstadoMORTO(pageable: Pageable): Page<MascoteResponseDTO> {
+        return mascoteRepository.findAllByEstadoMORTO(
+            Estado.MORTO,
+            pageable
+        )
+            .map {
+                mascoteMapper.toResponseDTO(it)
+            }
     }
 
     // cemiterio
@@ -146,16 +139,6 @@ class MascoteService(
         val usuarioId = securityService.getUsuarioLogadoId()
 
         securityService.validarUsuario(usuarioId)
-
-        if (isDebugMode()) {
-            return mascoteRepository.findAllByEstadoMORTO(
-                Estado.MORTO,
-                pageable
-            )
-                .map {
-                    mascoteMapper.toResponseDTO(it)
-                }
-        }
 
         return mascoteRepository.findAllByUsuarioIdAndEstadoMORTO(
             usuarioId,
@@ -251,6 +234,7 @@ class MascoteService(
 
         validarDonoMascote(mascote)
 
+        // valor chumbado por enquanto
         mascote.pontosVida = 0 // para teste
 
         if (mascote.pontosVida == 0) {
@@ -266,7 +250,7 @@ class MascoteService(
     }
 
     /**
-     * Busca um usuário pelo ID e o converte para [MascoteUpdateDTO] para fins de edição no formulário.
+     * Busca um mascote pelo ID e o converte para [MascoteUpdateDTO] para fins de edição no formulário.
      *
      * @param id identificador único do mascote ([UUID]).
      * @return DTO contendo os dados atuais do mascote.
