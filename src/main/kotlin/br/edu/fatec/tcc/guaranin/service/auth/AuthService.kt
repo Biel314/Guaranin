@@ -131,5 +131,31 @@ class AuthService(
         )
     }
 
-    fun logoff() {}
+    fun logout(
+    dto: RefreshTokenRequestDTO
+    ) {
+
+        val hash =
+            tokenHashService.hashToken(
+                dto.refreshToken
+            )
+
+        val refreshToken =
+            refreshTokenRepository
+                .findByHashToken(hash)
+                .orElseThrow {
+                    CredenciaisInvalidasException()
+                }
+
+        verificarRefreshToken(
+            refreshToken
+        )
+
+        refreshToken.revogadoEm =
+            LocalDateTime.now()
+
+        refreshTokenRepository.save(
+            refreshToken
+        )
+    }
 }

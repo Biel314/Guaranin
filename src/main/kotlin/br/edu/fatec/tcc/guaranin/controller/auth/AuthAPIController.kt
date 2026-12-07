@@ -127,5 +127,66 @@ class AuthAPIController(
 
         return authService.refresh(dto)
     }
+    
+    @PostMapping("/logout")
+    @Operation(
+        summary = "Encerra a sessão do usuário",
+        description = """
+            Revoga o refresh token informado,
+            impedindo novas renovações de access token.
+        """
+    )
+    @ApiResponses(
+        value = [
+
+            ApiResponse(
+                responseCode = "204",
+                description = "Logout realizado com sucesso"
+            ),
+
+            ApiResponse(
+                responseCode = "400",
+                description = "Refresh token inválido",
+                content = [
+                    Content(
+                        schema = Schema(
+                            implementation = ApiErrorDTO::class
+                        )
+                    )
+                ]
+            ),
+
+            ApiResponse(
+                responseCode = "401",
+                description = "Refresh token expirado ou já revogado",
+                content = [
+                    Content(
+                        schema = Schema(
+                            implementation = ApiErrorDTO::class
+                        )
+                    )
+                ]
+            ),
+
+            ApiResponse(
+                responseCode = "500",
+                description = "Erro interno",
+                content = [
+                    Content(
+                        schema = Schema(
+                            implementation = ApiErrorDTO::class
+                        )
+                    )
+                ]
+            )
+        ]
+    )
+    fun logout(
+        @RequestBody
+        dto: RefreshTokenRequestDTO
+    ) {
+
+        authService.logout(dto)
+    }
 
 }
