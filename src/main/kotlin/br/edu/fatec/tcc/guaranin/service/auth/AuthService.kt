@@ -26,10 +26,10 @@ class AuthService(
     private val tokenHashService: TokenHashService,
     private val jwtService: JwtService,
 
-    @Value("${jwt.refreshTokenTimeoutDays}")
+    @Value("\${jwt.refreshTokenTimeoutDays}")
     private val refreshTokenTimeoutDays: Long,
 
-    @Value("${jwt.accessTokenTimeoutSeconds}")
+    @Value("\${jwt.accessTokenTimeoutSeconds}")
     private val accessTokenTimeoutSeconds: Long
 ) {
     private fun validarSenha(usuario: Usuario, dto: LoginRequestDTO) {
@@ -114,12 +114,8 @@ class AuthService(
                 dto.refreshToken
             )
 
-        val refreshToken =
-            refreshTokenRepository
-                .findByHashToken(hash)
-                .orElseThrow {
-                    CredenciaisInvalidasException()
-                }
+        val refreshToken = refreshTokenRepository.findByHashToken(hash)
+            .orElseThrow { CredenciaisInvalidasException() }
 
         verificarRefreshToken(refreshToken)
 

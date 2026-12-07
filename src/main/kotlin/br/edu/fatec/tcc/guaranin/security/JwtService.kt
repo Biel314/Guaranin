@@ -11,7 +11,7 @@ import java.time.Instant
 @Service
 class JwtService(
     private val jwtConfig: JwtConfig,
-    @Value("${jwt.accessTokenTimeoutSeconds}")
+    @Value("\${jwt.accessTokenTimeoutSeconds}")
     private val accessTokenTimeoutSeconds: Long
 ) {
     fun gerarToken(usuario: Usuario): String {
