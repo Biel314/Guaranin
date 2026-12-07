@@ -22,7 +22,13 @@ import java.util.*
  * @property padrao indentificador se o link é monitorado por decisão do usuário ou padrão da aplicação.
  */
 @Entity
-@Table(name = "tb_url_monitorado")
+@Table(
+    name = "tb_url_monitorado",
+    indexes = [
+        Index(name = "idx_url_monitorado_by_link", columnList = "link", unique = true),
+        Index(name = "idx_url_monitorada_by_padrao", columnList = "padrao")
+    ]
+)
 class URLMonitorada(
     @Id
     @Column(name = "id_url_monitorado", nullable = false)

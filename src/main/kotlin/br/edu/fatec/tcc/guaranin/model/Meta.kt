@@ -7,7 +7,9 @@ import jakarta.validation.constraints.Min
 import java.util.UUID
 
 @Entity
-@Table(name = "tb_meta")
+@Table(
+    name = "tb_meta",
+)
 class Meta(
     @Id
     @Column(name = "id_meta", nullable = false)
