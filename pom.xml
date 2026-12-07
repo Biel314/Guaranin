@@ -10,7 +10,7 @@
     </parent>
     <groupId>br.edu.fatec.tcc</groupId>
     <artifactId>Guaranin</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.9.0</version>
     <name>Guaranin</name>
     <description>Guaranin</description>
     <url/>
