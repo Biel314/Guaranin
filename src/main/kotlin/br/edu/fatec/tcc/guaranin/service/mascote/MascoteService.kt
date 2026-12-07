@@ -49,8 +49,20 @@ class MascoteService(
         )
     }
 
-    // somente para administradores
-    // pega um mascote por id
+    // busca QUALQUER MASCOTE por id
+    @Transactional(readOnly = true)
+    fun findByIdAdmin(id: UUID): MascoteResponseDTO {
+        val mascote = mascoteRepository.findById(id)
+            .orElseThrow { MascoteNotFoundException() }
+
+        println("id usuario: ${mascote.usuario}")
+        println("apelido usuario: ${mascote.usuario?.apelido}")
+
+        return mascoteMapper.toResponseDTO(mascote)
+
+    }
+
+    // pega um mascote do usuário por id
     @Transactional(readOnly = true)
     fun findById(id: UUID): MascoteResponseDTO {
         val mascote = mascoteRepository.findById(id)
@@ -91,7 +103,7 @@ class MascoteService(
     // serve somente para administradores
     // pega todos os mascotes de todos os usuarios
     @Transactional(readOnly = true)
-    fun findAll(pageable: Pageable): Page<MascoteResponseDTO> {
+    fun findAllAdmin(pageable: Pageable): Page<MascoteResponseDTO> {
         return mascoteRepository.findAll(pageable)
             .map { mascoteMapper.toResponseDTO(it) }
     }
@@ -99,7 +111,7 @@ class MascoteService(
     // serve somente para administradores
     // pega todos os mascotes VIVOS de todos os usuarios
     @Transactional(readOnly = true)
-    fun findAllByEstadoVivo(pageable: Pageable): Page<MascoteResponseDTO> {
+    fun findAllByEstadoVivoAdmin(pageable: Pageable): Page<MascoteResponseDTO> {
         return mascoteRepository.findAllByEstadoNot(
             Estado.MORTO,
             pageable
