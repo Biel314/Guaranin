@@ -135,7 +135,7 @@ class MascoteService(
 
     // cemiterio administrativo
     @Transactional(readOnly = true)
-    fun findAllByEstadoMORTO(pageable: Pageable): Page<MascoteResponseDTO> {
+    fun findAllByEstadoMORTOAdmin(pageable: Pageable): Page<MascoteResponseDTO> {
         return mascoteRepository.findAllByEstadoMORTO(
             Estado.MORTO,
             pageable
