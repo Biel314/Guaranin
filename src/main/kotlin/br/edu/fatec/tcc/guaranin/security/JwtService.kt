@@ -16,7 +16,7 @@ class JwtService(
             .withSubject(usuario.id.toString())
             .withClaim("email", usuario.email)
             .withExpiresAt(
-                Instant.now().plusSeconds(3600)
+                Instant.now().plusSeconds(jwtConfig.expiration)
             )
             .sign(
                 Algorithm.HMAC256(jwtConfig.secret)
@@ -25,7 +25,6 @@ class JwtService(
 
     fun validarToken(token: String): String? {
         return try {
-
             val decodedJWT =
                 JWT.require(
                     Algorithm.HMAC256(jwtConfig.secret)
@@ -33,16 +32,12 @@ class JwtService(
                     .build()
                     .verify(token)
 
-            println("SUBJECT = ${decodedJWT.subject}")
-            println("EMAIL = ${decodedJWT.getClaim("email").asString()}")
-
             decodedJWT.subject
 
         } catch (e: Exception) {
-
-            e.printStackTrace()
-
             null
         }
     }
-}
+}````
+
+src/main/kotlin/br/edu/fatec/tcc/guaranin/security/JwtAuthenticationFilter.kt
