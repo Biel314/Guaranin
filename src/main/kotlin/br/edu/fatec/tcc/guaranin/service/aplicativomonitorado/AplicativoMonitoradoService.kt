@@ -52,22 +52,6 @@ class AplicativoMonitoradoService(
     private val debugConfig: DebugConfig
 ) {
 
-    private fun isDebugMode(): Boolean {
-
-        println("DEBUG ENABLED = ${debugConfig.enabled}")
-        println("ADMIN CONFIG = ${debugConfig.adminUserId}")
-        println("TOKEN USER = ${securityService.getUsuarioLogadoId()}")
-
-        val result =
-            debugConfig.enabled &&
-                    securityService.getUsuarioLogadoId() ==
-                    UUID.fromString(debugConfig.adminUserId)
-
-        println("IS DEBUG = $result")
-
-        return result
-    }
-
     private fun validarDonoAplicativo(aplicativoMonitoradoId: UUID) {
 
         val usuarioId =
@@ -218,6 +202,15 @@ class AplicativoMonitoradoService(
         return aplicativoMonitoradoMapper.toResponseDTO(aplicativoMonitorado)
     }
 
+    @Transactional(readOnly = true)
+    fun findByIdAdmin(id: UUID): AplicativoMonitoradoResponseDTO {
+        val aplicativoMonitorado = aplicativoMonitoradoRepository.findById(id)
+            .orElseThrow { AplicativoMonitoradoNotFoundException() }
+
+        return aplicativoMonitoradoMapper.toResponseDTO(aplicativoMonitorado)
+
+    }
+
     /**
      * Busca um aplicativo monitorado pelo identificador.
      *
@@ -236,37 +229,23 @@ class AplicativoMonitoradoService(
         return aplicativoMonitoradoMapper.toResponseDTO(aplicativoMonitorado)
     }
 
-    /**
-     * Busca um aplicativo monitorado pelo nome.
-     *
-     * @param nome nome do aplicativo monitorado.
-     * @return aplicativo encontrado.
-     * @throws AplicativoMonitoradoNotFoundException caso nenhum registro
-     * corresponda ao nome informado.
-     */
     @Transactional(readOnly = true)
-    fun findByNome(nome: String): AplicativoMonitoradoResponseDTO {
-        val aplicativoMonitorado = aplicativoMonitoradoRepository.findByNome(nome)
-            .orElseThrow { AplicativoMonitoradoNotFoundException() }
+    fun findAllByNomeContainingIgnoreCaseAdmin(
+        nome: String,
+        pageable: Pageable
+    ): Page<AplicativoMonitoradoResponseDTO> {
+        return aplicativoMonitoradoRepository
+            .findAllByNomeContainingIgnoreCase(nome, pageable)
+            .map {
+                aplicativoMonitoradoMapper
+                    .toResponseDTO(it)
+            }
 
-        validarDonoAplicativo(aplicativoMonitorado)
-
-        return aplicativoMonitoradoMapper.toResponseDTO(aplicativoMonitorado)
     }
 
     @Transactional(readOnly = true)
     fun findAllByNomeContainingIgnoreCase(nome: String, pageable: Pageable): Page<AplicativoMonitoradoResponseDTO> {
         val usuarioId = securityService.getUsuarioLogadoId()
-
-        if (isDebugMode()) {
-            return aplicativoMonitoradoRepository
-                .findAllByNomeContainingIgnoreCase(nome, pageable)
-                .map {
-                    aplicativoMonitoradoMapper
-                        .toResponseDTO(it)
-                }
-        }
-
 
         return usuarioAplicativoRepository
             .findAllByUsuarioIdAndAplicativoMonitoradoNomeContainingIgnoreCase(
@@ -277,6 +256,17 @@ class AplicativoMonitoradoService(
             .map(::toResponseDTO)
     }
 
+    @Transactional(readOnly = true)
+    fun findAllByPacoteAdmin(pacote: String, pageable: Pageable): Page<AplicativoMonitoradoResponseDTO> {
+        return aplicativoMonitoradoRepository.findAllByPacote(
+            pacote,
+            pageable
+        )
+            .map {
+                aplicativoMonitoradoMapper.toResponseDTO(it)
+            }
+
+    }
 
     /**
      * Busca aplicativos monitorados pelo nome do pacote.
@@ -290,16 +280,6 @@ class AplicativoMonitoradoService(
     fun findAllByPacote(pacote: String, pageable: Pageable): Page<AplicativoMonitoradoResponseDTO> {
         val usuarioId = securityService.getUsuarioLogadoId()
 
-        if (isDebugMode()) {
-            return aplicativoMonitoradoRepository.findAllByPacote(
-                pacote,
-                pageable
-            )
-                .map {
-                    aplicativoMonitoradoMapper.toResponseDTO(it)
-                }
-        }
-
         return usuarioAplicativoRepository.findAllByUsuarioIdAndAplicativoMonitoradoPacoteContainingIgnoreCase(
             usuarioId,
             pacote,
@@ -308,7 +288,8 @@ class AplicativoMonitoradoService(
             .map(::toResponseDTO)
     }
 
-    private fun findAll(pageable: Pageable): Page<AplicativoMonitoradoResponseDTO> {
+    @Transactional(readOnly = true)
+    private fun findAllAdmin(pageable: Pageable): Page<AplicativoMonitoradoResponseDTO> {
         return aplicativoMonitoradoRepository.findAll(
             pageable
         )
@@ -328,10 +309,6 @@ class AplicativoMonitoradoService(
     fun findAllByUsuarioId(pageable: Pageable): Page<AplicativoMonitoradoResponseDTO> {
         val usuarioId = securityService.getUsuarioLogadoId()
 
-        if (isDebugMode()) {
-            return findAll(pageable)
-        }
-
         return usuarioAplicativoRepository
             .findAllByUsuarioId(usuarioId, pageable)
             .map { usuarioAplicativo ->
@@ -339,6 +316,17 @@ class AplicativoMonitoradoService(
                     usuarioAplicativo.aplicativoMonitorado
                 )
             }
+    }
+
+    @Transactional(readOnly = true)
+    fun findAllPadraoAdmin(
+        pageable: Pageable
+    ): Page<AplicativoMonitoradoResponseDTO> {
+        return aplicativoMonitoradoRepository.findAllByPadraoTrue(pageable)
+            .map {
+                aplicativoMonitoradoMapper.toResponseDTO(it)
+            }
+
     }
 
     /**
@@ -353,18 +341,21 @@ class AplicativoMonitoradoService(
     fun findAllPadrao(pageable: Pageable): Page<AplicativoMonitoradoResponseDTO> {
         val usuarioId = securityService.getUsuarioLogadoId()
 
-        if (isDebugMode()) {
-            return aplicativoMonitoradoRepository.findAllByPadraoTrue(pageable)
-                .map {
-                    aplicativoMonitoradoMapper.toResponseDTO(it)
-                }
-        }
-
         return usuarioAplicativoRepository.findAllByUsuarioIdAndAplicativoMonitoradoPadraoTrue(
             usuarioId,
             pageable
         )
             .map(::toResponseDTO)
+    }
+
+
+    @Transactional(readOnly = true)
+    fun findAllNaoPadraoAdmin(pageable: Pageable): Page<AplicativoMonitoradoResponseDTO> {
+        return aplicativoMonitoradoRepository.findAllByPadraoFalse(pageable)
+            .map {
+                aplicativoMonitoradoMapper.toResponseDTO(it)
+            }
+
     }
 
     /**
@@ -375,13 +366,6 @@ class AplicativoMonitoradoService(
     @Transactional(readOnly = true)
     fun findAllNaoPadrao(pageable: Pageable): Page<AplicativoMonitoradoResponseDTO> {
         val usuarioId = securityService.getUsuarioLogadoId()
-
-        if (isDebugMode()) {
-            return aplicativoMonitoradoRepository.findAllByPadraoFalse(pageable)
-                .map {
-                    aplicativoMonitoradoMapper.toResponseDTO(it)
-                }
-        }
 
         return usuarioAplicativoRepository.findAllByUsuarioIdAndAplicativoMonitoradoPadraoFalse(
             usuarioId,

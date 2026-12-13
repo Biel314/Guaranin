@@ -32,7 +32,7 @@ class MascoteWebController(
         model: Model,
         pageable: Pageable
     ): String {
-        val mascotesPage = mascoteService.findAll(pageable)
+        val mascotesPage = mascoteService.findAllAdmin(pageable)
 
         model.addAttribute("mascotes", mascotesPage.content)
         model.addAttribute("page", mascotesPage)

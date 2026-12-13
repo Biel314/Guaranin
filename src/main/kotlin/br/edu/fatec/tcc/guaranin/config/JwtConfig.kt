@@ -9,6 +9,4 @@ class JwtConfig(
     @Value("\${jwt.secret}")
     val secret: String,
 
-    @Value("\${jwt.expiration}")
-    val expiration: Long
 )
