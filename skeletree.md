@@ -63,6 +63,8 @@ Guaranin/
                     auth/
                       LoginRequestDTO.kt
                       LoginResponseDTO.kt
+                      RefreshTokenRequestDTO.kt
+                      RefreshTokenResponseDTO.kt
                     mascote/
                       MascoteCreateDTO.kt
                       MascoteResponseDTO.kt
@@ -138,6 +140,7 @@ Guaranin/
                     Humor.kt
                     Mascote.kt
                     Meta.kt
+                    RefreshToken.kt
                     test.md
                     URLHistorico.kt
                     URLMonitorada.kt
@@ -152,6 +155,8 @@ Guaranin/
                       MascoteRepository.kt
                     meta/
                       MetaRepository.kt
+                    refreshtoken/
+                      RefreshTokenRepository.kt
                     urlmonitorada/
                       URLHistoricoRepository.kt
                       URLMonitoradaRepository.kt
@@ -164,6 +169,7 @@ Guaranin/
                     JwtSecurityService.kt
                     JwtService.kt
                     SecurityService.kt
+                    TokenHashService.kt
                   service/
                     aplicativomonitorado/
                       AplicativoHistoricoService.kt
@@ -223,6 +229,7 @@ Guaranin/
               tcc/
                 guaranin/
                   GuaraninApplicationTests.kt
+  AGENTS.md
   compose.yaml
   mvnw
   mvnw.cmd
