@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "origin": "remote",
+  "source": "https://raw.githubusercontent.com/postmanlabs/postman-plugin/main/",
+  "fetchedAt": "2026-12-13T14:15:10.806Z",
+  "etag": "W/\"3e9d36c85772e71015b25f16cb8c0a408f74f130c5a0f55275377a90f95774fc\"",
+  "skills": {
+    "api-engineer": {
+      "files": {
+        "SKILL.md": {
+          "source": "ac29639d852e53f35c6fd90b80d7972a6918e7f1cd7dcf573eecc9b71e2d3537",
+          "written": "ac29639d852e53f35c6fd90b80d7972a6918e7f1cd7dcf573eecc9b71e2d3537"
+        }
+      }
+    },
+    "ai-readiness": {
+      "files": {
+        "SKILL.md": {
+          "source": "72cdd5a6c691330b6e9acbd9bc7bdf7782ea4ff63c16561ba5e424f325531fee",
+          "written": "72cdd5a6c691330b6e9acbd9bc7bdf7782ea4ff63c16561ba5e424f325531fee"
+        }
+      }
+    },
+    "api-discovery": {
+      "files": {
+        "SKILL.md": {
+          "source": "a4a3da70f4265625103fb59b5927638af568d674e3a5fc4ea863883066dba9a9",
+          "written": "a4a3da70f4265625103fb59b5927638af568d674e3a5fc4ea863883066dba9a9"
+        },
+        "reference/orbit.md": {
+          "source": "8fd9b146613ceb72f0355a96813b41ca263216f4a604dacdee0d88c5c70edca2",
+          "written": "8fd9b146613ceb72f0355a96813b41ca263216f4a604dacdee0d88c5c70edca2"
+        }
+      }
+    },
+    "api-documentation": {
+      "files": {
+        "SKILL.md": {
+          "source": "4ed9888ff79246e1ac584d92d83a269e06f5de324af4301d3697cb16552486cd",
+          "written": "4ed9888ff79246e1ac584d92d83a269e06f5de324af4301d3697cb16552486cd"
+        },
+        "reference/rest-api-best-practices.md": {
+          "source": "cf6c4a820e001662bff333b9e43f2d1c5a295d394248130d9205dcec25a53913",
+          "written": "cf6c4a820e001662bff333b9e43f2d1c5a295d394248130d9205dcec25a53913"
+        }
+      }
+    },
+    "api-mocking": {
+      "files": {
+        "SKILL.md": {
+          "source": "71a3fe4097c151cc7bb795eab55a1012cffa1e4a9289b469d586f6e2861312f9",
+          "written": "71a3fe4097c151cc7bb795eab55a1012cffa1e4a9289b469d586f6e2861312f9"
+        }
+      }
+    },
+    "api-monitoring": {
+      "files": {
+        "SKILL.md": {
+          "source": "31562c9d20e9e35591d47195547914cada9afc8239f8b79da1eccb8e26e4f7b4",
+          "written": "31562c9d20e9e35591d47195547914cada9afc8239f8b79da1eccb8e26e4f7b4"
+        }
+      }
+    },
+    "api-simulation": {
+      "files": {
+        "SKILL.md": {
+          "source": "fd1107b424b8d7fa56d07be56b6955eb26947564a426167235371f8d6afa7c62",
+          "written": "fd1107b424b8d7fa56d07be56b6955eb26947564a426167235371f8d6afa7c62"
+        },
+        "reference/context_file.md": {
+          "source": "fc1b43a8d2f3eb3a25c16425a3e133fe1b2399fc18ae181aa479f39f9660e4d3",
+          "written": "fc1b43a8d2f3eb3a25c16425a3e133fe1b2399fc18ae181aa479f39f9660e4d3"
+        },
+        "reference/sim_yaml_schema.md": {
+          "source": "70d5973bfc8ff39efd455f89fc40e05b16507c17b236594bcc87979fc0d6ee02",
+          "written": "70d5973bfc8ff39efd455f89fc40e05b16507c17b236594bcc87979fc0d6ee02"
+        }
+      }
+    },
+    "api-testing": {
+      "files": {
+        "SKILL.md": {
+          "source": "2920fdd8e667c9db3bdc8e751a61d36b2a2f9a4f9a667816eaf927bae3d61139",
+          "written": "2920fdd8e667c9db3bdc8e751a61d36b2a2f9a4f9a667816eaf927bae3d61139"
+        }
+      }
+    },
+    "application-testing": {
+      "files": {
+        "SKILL.md": {
+          "source": "a0def72f8eb51daf9308a95d6fd66319f0dac48cf43e71e9fa32f234b17709a5",
+          "written": "a0def72f8eb51daf9308a95d6fd66319f0dac48cf43e71e9fa32f234b17709a5"
+        }
+      }
+    },
+    "ci-integration": {
+      "files": {
+        "SKILL.md": {
+          "source": "71bd932b75453c8dc380fa79ff94aaf4355f3c08f0c59e8f5efcfbf1b1a7c0af",
+          "written": "71bd932b75453c8dc380fa79ff94aaf4355f3c08f0c59e8f5efcfbf1b1a7c0af"
+        }
+      }
+    },
+    "cli-install": {
+      "files": {
+        "SKILL.md": {
+          "source": "839521f978a8a74990146ccd73eebba714088af3a3ed161f6096bd5456416910",
+          "written": "839521f978a8a74990146ccd73eebba714088af3a3ed161f6096bd5456416910"
+        }
+      }
+    },
+    "collection-schema-v3": {
+      "files": {
+        "SKILL.md": {
+          "source": "7abf07690e50bbb56f91d4e31f3cc16612a5aa382815331905a36e289d50a2ae",
+          "written": "7abf07690e50bbb56f91d4e31f3cc16612a5aa382815331905a36e289d50a2ae"
+        },
+        "reference/environment.md": {
+          "source": "ad9232022011c606702966da4c617af1487e9371148db85731d60acd7d3a8a0e",
+          "written": "ad9232022011c606702966da4c617af1487e9371148db85731d60acd7d3a8a0e"
+        },
+        "reference/globals.md": {
+          "source": "0dbd48b14d2f8cebfd6f59aac9f1ddcf3c6098fdf4f2d2d39b97ab33488d50df",
+          "written": "0dbd48b14d2f8cebfd6f59aac9f1ddcf3c6098fdf4f2d2d39b97ab33488d50df"
+        },
+        "reference/http.md": {
+          "source": "903b9f8b037576b23d4edca2383b6a1fa09f169db7c02685e6cedc887efa5e07",
+          "written": "903b9f8b037576b23d4edca2383b6a1fa09f169db7c02685e6cedc887efa5e07"
+        },
+        "reference/other_protocols.md": {
+          "source": "a6f69e8c5227157f161c4bdad4c57de8f0663fd3ff93d236500328de906f1662",
+          "written": "a6f69e8c5227157f161c4bdad4c57de8f0663fd3ff93d236500328de906f1662"
+        }
+      }
+    },
+    "datasets": {
+      "files": {
+        "SKILL.md": {
+          "source": "508e67fbd8e84de61cc777f3892d511f81968dc1c1af1674806626ad10fc111d",
+          "written": "508e67fbd8e84de61cc777f3892d511f81968dc1c1af1674806626ad10fc111d"
+        },
+        "reference/schema.md": {
+          "source": "70d3731127f6290c968e0bc72289e3ffabb6965774f589aac18eb495544eb9a8",
+          "written": "70d3731127f6290c968e0bc72289e3ffabb6965774f589aac18eb495544eb9a8"
+        },
+        "reference/spreadsheets.md": {
+          "source": "c2a058263b3bfa12c453c11df9d24343d7274dbb338ed7ad99d9a82894f337f1",
+          "written": "c2a058263b3bfa12c453c11df9d24343d7274dbb338ed7ad99d9a82894f337f1"
+        }
+      }
+    },
+    "flows": {
+      "files": {
+        "SKILL.md": {
+          "source": "6215b35476f36bfb81fd0667343f73588553e422fefb62b8e28438211999a853",
+          "written": "6215b35476f36bfb81fd0667343f73588553e422fefb62b8e28438211999a853"
+        },
+        "reference/flow_cli_flags.md": {
+          "source": "aa75d1ad929351bc4ef37e96b2a1cfef80ec1cced0003242bd1129f00618e221",
+          "written": "aa75d1ad929351bc4ef37e96b2a1cfef80ec1cced0003242bd1129f00618e221"
+        }
+      }
+    },
+    "mcp-testing": {
+      "files": {
+        "SKILL.md": {
+          "source": "c854981f5e11fe089216fff5d2594595e9f489c6117c6ee3903a1dd747875c25",
+          "written": "c854981f5e11fe089216fff5d2594595e9f489c6117c6ee3903a1dd747875c25"
+        }
+      }
+    },
+    "performance-testing": {
+      "files": {
+        "SKILL.md": {
+          "source": "0b5eb97cbc7d1cdf9dbd2dcce9938c531540cfa644485d9a20683b41f46e5e5a",
+          "written": "0b5eb97cbc7d1cdf9dbd2dcce9938c531540cfa644485d9a20683b41f46e5e5a"
+        },
+        "references/gatling-import/README.md": {
+          "source": "d02ba6ba3f3f0eaf383da99b2389be79e4e9e18169db4f5e2fb5ec7b6fcf460c",
+          "written": "d02ba6ba3f3f0eaf383da99b2389be79e4e9e18169db4f5e2fb5ec7b6fcf460c"
+        },
+        "references/gatling-import/feeders.md": {
+          "source": "036465bcbfd648bc07ab18de2346aa1915e07e7254f67b598c9837bb4718cc4e",
+          "written": "036465bcbfd648bc07ab18de2346aa1915e07e7254f67b598c9837bb4718cc4e"
+        },
+        "references/gatling-import/injection.md": {
+          "source": "8504c8df5f16807225efd58cc364fd32230a53776b543eb85859c20af36f9b8b",
+          "written": "8504c8df5f16807225efd58cc364fd32230a53776b543eb85859c20af36f9b8b"
+        },
+        "references/gatling-import/mapping.md": {
+          "source": "cf8db5e4e1aadb23699667b2059b14b3f3100e35ec9b648a3407b048ea34b365",
+          "written": "cf8db5e4e1aadb23699667b2059b14b3f3100e35ec9b648a3407b048ea34b365"
+        },
+        "references/gatling-import/unsupported.md": {
+          "source": "d45d48d27c16b378c91ba0d020169a0d4502c8c2c25e55597925e2a143094104",
+          "written": "d45d48d27c16b378c91ba0d020169a0d4502c8c2c25e55597925e2a143094104"
+        },
+        "references/jmeter-import/README.md": {
+          "source": "69b2bdb5bba9e824f366fd99bda58fab93f920e253c184c20b957a2594040a82",
+          "written": "69b2bdb5bba9e824f366fd99bda58fab93f920e253c184c20b957a2594040a82"
+        },
+        "references/jmeter-import/import-report.md": {
+          "source": "76e83f73c932003294cdc7832c4c63071a0dde487a687cfbe9d4e68b6b9366a5",
+          "written": "76e83f73c932003294cdc7832c4c63071a0dde487a687cfbe9d4e68b6b9366a5"
+        },
+        "references/jmeter-import/mapping-table.md": {
+          "source": "f4dd409b97354fe68b870f6daf234b4e1d678d2c6d6fb074bd2aa75c8c6551d3",
+          "written": "f4dd409b97354fe68b870f6daf234b4e1d678d2c6d6fb074bd2aa75c8c6551d3"
+        },
+        "references/jmeter-import/postman-perf-capabilities.md": {
+          "source": "9791ef71c13bc3c55c60c3965f16743409ba1547a4dad1630c5b523c49b57c46",
+          "written": "9791ef71c13bc3c55c60c3965f16743409ba1547a4dad1630c5b523c49b57c46"
+        },
+        "references/jmeter-import/script-translation.md": {
+          "source": "0d3e4a91aabb136808c01d94fe8919d28286a3683d4a0b16ec5f2e1c413c81fc",
+          "written": "0d3e4a91aabb136808c01d94fe8919d28286a3683d4a0b16ec5f2e1c413c81fc"
+        },
+        "references/readyapi-import/README.md": {
+          "source": "e916ee51b76f9dff7ec9fcc54e6b8cb0bfd837ba7685e64abe016e39afcb90a6",
+          "written": "e916ee51b76f9dff7ec9fcc54e6b8cb0bfd837ba7685e64abe016e39afcb90a6"
+        },
+        "references/readyapi-import/import-report.md": {
+          "source": "b15dca0f05aa4e93a41e2c25eed72700eea9d7946493a1a27d2cc122b32752a0",
+          "written": "b15dca0f05aa4e93a41e2c25eed72700eea9d7946493a1a27d2cc122b32752a0"
+        },
+        "references/readyapi-import/loadtest-to-perf.md": {
+          "source": "60053ca80f1027d5920262928419666efa73f137202bf1b23814cc933b814160",
+          "written": "60053ca80f1027d5920262928419666efa73f137202bf1b23814cc933b814160"
+        },
+        "references/readyapi-import/mapping-table.md": {
+          "source": "c66c31533cd34b3ac3f45d38b01485ba482dfab87ded9a79a837cf188b733a7b",
+          "written": "c66c31533cd34b3ac3f45d38b01485ba482dfab87ded9a79a837cf188b733a7b"
+        },
+        "references/readyapi-import/postman-perf-capabilities.md": {
+          "source": "da9d7d05fe7dcf5df257fef2da430210b2386997b21267471c9449a5dd6a9442",
+          "written": "da9d7d05fe7dcf5df257fef2da430210b2386997b21267471c9449a5dd6a9442"
+        },
+        "references/readyapi-import/script-translation.md": {
+          "source": "0bab0cdf67a228414a6fd00de84e7901e0fc3519f7f907e653482609c8d85ab8",
+          "written": "0bab0cdf67a228414a6fd00de84e7901e0fc3519f7f907e653482609c8d85ab8"
+        }
+      }
+    },
+    "postman-mcp-server": {
+      "files": {
+        "SKILL.md": {
+          "source": "bfc8f2947987e5dd63c7bf69eac83b861afe45b6dbbbbb00afbb239ca65093ac",
+          "written": "bfc8f2947987e5dd63c7bf69eac83b861afe45b6dbbbbb00afbb239ca65093ac"
+        },
+        "references/docs.md": {
+          "source": "2cc306e7de00fa9bec323059b8909132b3006e50ff1d6aad041e492abf86309b",
+          "written": "2cc306e7de00fa9bec323059b8909132b3006e50ff1d6aad041e492abf86309b"
+        },
+        "references/learn.md": {
+          "source": "90ba3663a68a0924ab8d4f65685557d6d7159d5008bf6faeb6fcc6c3a47d60d4",
+          "written": "90ba3663a68a0924ab8d4f65685557d6d7159d5008bf6faeb6fcc6c3a47d60d4"
+        },
+        "references/mcp-limitations.md": {
+          "source": "953620dd3367af85616d3b4daa46dbfaec27cfec360e58268d1af0617ab3212a",
+          "written": "953620dd3367af85616d3b4daa46dbfaec27cfec360e58268d1af0617ab3212a"
+        },
+        "references/mock.md": {
+          "source": "68a3da1536218debc58d0efee1d0c675bf08d4fe26ed3ff39adb5cd44a00893a",
+          "written": "68a3da1536218debc58d0efee1d0c675bf08d4fe26ed3ff39adb5cd44a00893a"
+        },
+        "references/search.md": {
+          "source": "7e090b75ec025daa9110bbddd3243b19049c3da16d930397d422d88c87355c02",
+          "written": "7e090b75ec025daa9110bbddd3243b19049c3da16d930397d422d88c87355c02"
+        },
+        "references/security.md": {
+          "source": "4686052ba4902e80d7bc8d7aae2ad7bc132a3076e7f22b1f2f6d1f1ce99e2a4a",
+          "written": "4686052ba4902e80d7bc8d7aae2ad7bc132a3076e7f22b1f2f6d1f1ce99e2a4a"
+        },
+        "references/setup.md": {
+          "source": "8bda834d23ab125c3c556086972300d58b10f20c877a08e7b8236668f7bd6bf3",
+          "written": "8bda834d23ab125c3c556086972300d58b10f20c877a08e7b8236668f7bd6bf3"
+        },
+        "references/sync.md": {
+          "source": "427ffa5b02a888185e38c75efeece5e85c4418e2ebbfe45dfe937d3ee1ebd21e",
+          "written": "427ffa5b02a888185e38c75efeece5e85c4418e2ebbfe45dfe937d3ee1ebd21e"
+        },
+        "references/test.md": {
+          "source": "b8a0996727d8990a95dd767d88c984fbd6cc1c63b9cc7ad6029a6f4d1d102d02",
+          "written": "b8a0996727d8990a95dd767d88c984fbd6cc1c63b9cc7ad6029a6f4d1d102d02"
+        }
+      }
+    },
+    "variables": {
+      "files": {
+        "SKILL.md": {
+          "source": "ef364438cc703a82ae096f654c3abad46fdac58bca5264fbb420a877a8771b33",
+          "written": "ef364438cc703a82ae096f654c3abad46fdac58bca5264fbb420a877a8771b33"
+        }
+      }
+    },
+    "webhook-testing": {
+      "files": {
+        "SKILL.md": {
+          "source": "03bab08099b7765607f322013af3e694ad360c8d13ef99a46c9aa0ae682f7397",
+          "written": "03bab08099b7765607f322013af3e694ad360c8d13ef99a46c9aa0ae682f7397"
+        },
+        "reference/forwarding.md": {
+          "source": "ab14ce650ea96b6ad2d41dcb82629048054db0a86ba599db124804adca0d1f14",
+          "written": "ab14ce650ea96b6ad2d41dcb82629048054db0a86ba599db124804adca0d1f14"
+        },
+        "reference/outbound_webhooks.md": {
+          "source": "82bf46801ff02baa35d9d23c74bbff7457da19a8a6f662d55beaa4894e47004f",
+          "written": "82bf46801ff02baa35d9d23c74bbff7457da19a8a6f662d55beaa4894e47004f"
+        },
+        "reference/webhook_scripts.md": {
+          "source": "8c50476baef6e6c83f0391a82e7ca7ae36912145f5f9bc28345897468e461b78",
+          "written": "8c50476baef6e6c83f0391a82e7ca7ae36912145f5f9bc28345897468e461b78"
+        }
+      }
+    },
+    "workspaces": {
+      "files": {
+        "SKILL.md": {
+          "source": "c27f99b97132e6f1228f0cc1b48a72f43b556a78242d2bc890a03e23f34dbc52",
+          "written": "c27f99b97132e6f1228f0cc1b48a72f43b556a78242d2bc890a03e23f34dbc52"
+        }
+      }
+    }
+  }
+}
