@@ -38,6 +38,4 @@ class JwtService(
             null
         }
     }
-}````
-
-src/main/kotlin/br/edu/fatec/tcc/guaranin/security/JwtAuthenticationFilter.kt
+}
