@@ -1,3 +1,8 @@
+# Aider AI Tool
+.aider.chat.history.md
+.aider.input.history
+.aider.tags.cache.v*/
+
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
@@ -31,3 +36,4 @@ build/
 
 ### VS Code ###
 .vscode/
+.aider*
