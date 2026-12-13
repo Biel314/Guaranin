@@ -44,9 +44,6 @@ class JwtAuthenticationFilter(
                     .getContext()
                     .authentication = authentication
             }
-
-            println("TOKEN: $token")
-            println("USUARIO ID: $usuarioId")
         }
 
         filterChain.doFilter(
@@ -54,4 +51,4 @@ class JwtAuthenticationFilter(
             response
         )
     }
-}
+}````
