@@ -1,7 +1,7 @@
 package br.edu.fatec.tcc.guaranin.security
 
+import org.springframework.security.access.AccessDeniedException
 import org.springframework.security.core.context.SecurityContextHolder
-import java.nio.file.AccessDeniedException
 import java.util.*
 
 class JwtSecurityService : SecurityService {
@@ -21,7 +21,7 @@ class JwtSecurityService : SecurityService {
         )
     }
 
-    @Throws(java.nio.file.AccessDeniedException::class)
+    @Throws(AccessDeniedException::class)
     override fun validarUsuario(
         usuarioId: UUID?
     ): Boolean {

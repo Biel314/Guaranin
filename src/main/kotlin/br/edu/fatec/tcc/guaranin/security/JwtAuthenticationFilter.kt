@@ -4,6 +4,7 @@ import jakarta.servlet.FilterChain
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken
+import org.springframework.security.core.authority.SimpleGrantedAuthority
 import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.stereotype.Component
 import org.springframework.web.filter.OncePerRequestFilter
@@ -28,17 +29,18 @@ class JwtAuthenticationFilter(
 
             val token = authHeader.substring(7)
 
-            val usuarioId =
-                jwtService.validarToken(token)
+            val usuarioId = jwtService.validarToken(token)
 
             if (usuarioId != null) {
 
-                val authentication =
-                    UsernamePasswordAuthenticationToken(
-                        usuarioId,
-                        null,
-                        emptyList()
-                    )
+                val authorities = jwtService.extrairAuthorities(token)
+                    .map { SimpleGrantedAuthority(it) }
+
+                val authentication = UsernamePasswordAuthenticationToken(
+                    usuarioId,
+                    null,
+                    authorities
+                )
 
                 SecurityContextHolder
                     .getContext()
@@ -46,9 +48,6 @@ class JwtAuthenticationFilter(
             }
         }
 
-        filterChain.doFilter(
-            request,
-            response
-        )
+        filterChain.doFilter(request, response)
     }
 }

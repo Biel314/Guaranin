@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service
 import org.springframework.beans.factory.annotation.Value
 import java.util.UUID
 import java.time.LocalDateTime
+import java.security.SecureRandom
 
 @Service
 class AuthService(
@@ -32,6 +33,8 @@ class AuthService(
     @Value("\${jwt.accessTokenTimeoutSeconds}")
     private val accessTokenTimeoutSeconds: Long
 ) {
+    private val secureRandom = SecureRandom()
+
     private fun validarSenha(usuario: Usuario, dto: LoginRequestDTO) {
         if (
             !passwordEncoder.matches(
@@ -41,13 +44,16 @@ class AuthService(
         ) {
             throw CredenciaisInvalidasException()
         }
+    }
 
-
+    private fun gerarRefreshTokenSeguro(): String {
+        val bytes = ByteArray(32)
+        secureRandom.nextBytes(bytes)
+        return bytes.joinToString("") { "%02x".format(it) }
     }
 
     private fun salvarRefreshToken(usuario: Usuario, refreshToken: String) {
-        val hash =
-            tokenHashService.hashToken(refreshToken)
+        val hash = tokenHashService.hashToken(refreshToken)
 
         refreshTokenRepository.save(
             RefreshToken(
@@ -61,22 +67,15 @@ class AuthService(
         )
     }
 
-    fun login(
-        dto: LoginRequestDTO
-    ): LoginResponseDTO {
+    fun login(dto: LoginRequestDTO): LoginResponseDTO {
         val usuario = usuarioRepository
             .findByEmail(dto.email)
-            .orElseThrow {
-                UsuarioNotFoundException()
-            }
+            .orElseThrow { UsuarioNotFoundException() }
 
         validarSenha(usuario, dto)
 
-        val accessToken =
-            jwtService.gerarToken(usuario)
-
-        val refreshToken =
-            UUID.randomUUID().toString()
+        val accessToken = jwtService.gerarToken(usuario)
+        val refreshToken = gerarRefreshTokenSeguro()
 
         salvarRefreshToken(usuario, refreshToken)
 
@@ -88,42 +87,24 @@ class AuthService(
     }
 
     private fun verificarRefreshToken(refreshToken: RefreshToken) {
-
-        if (
-            refreshToken.revogadoEm != null
-        ) {
+        if (refreshToken.revogadoEm != null) {
             throw CredenciaisInvalidasException()
         }
 
-        if (
-            refreshToken.expiraEm.isBefore(
-                LocalDateTime.now()
-            )
-        ) {
+        if (refreshToken.expiraEm.isBefore(LocalDateTime.now())) {
             throw CredenciaisInvalidasException()
         }
-
     }
 
-    fun refresh(
-        dto: RefreshTokenRequestDTO
-    ): RefreshTokenResponseDTO {
-
-        val hash =
-            tokenHashService.hashToken(
-                dto.refreshToken
-            )
+    fun refresh(dto: RefreshTokenRequestDTO): RefreshTokenResponseDTO {
+        val hash = tokenHashService.hashToken(dto.refreshToken)
 
         val refreshToken = refreshTokenRepository.findByHashToken(hash)
             .orElseThrow { CredenciaisInvalidasException() }
 
         verificarRefreshToken(refreshToken)
 
-        val accessToken =
-            jwtService.gerarToken(
-                refreshToken.usuario
-            )
-
+        val accessToken = jwtService.gerarToken(refreshToken.usuario)
 
         return RefreshTokenResponseDTO(
             accessToken = accessToken,
@@ -131,31 +112,16 @@ class AuthService(
         )
     }
 
-    fun logout(
-    dto: RefreshTokenRequestDTO
-    ) {
+    fun logout(dto: RefreshTokenRequestDTO) {
+        val hash = tokenHashService.hashToken(dto.refreshToken)
 
-        val hash =
-            tokenHashService.hashToken(
-                dto.refreshToken
-            )
+        val refreshToken = refreshTokenRepository
+            .findByHashToken(hash)
+            .orElseThrow { CredenciaisInvalidasException() }
 
-        val refreshToken =
-            refreshTokenRepository
-                .findByHashToken(hash)
-                .orElseThrow {
-                    CredenciaisInvalidasException()
-                }
+        verificarRefreshToken(refreshToken)
 
-        verificarRefreshToken(
-            refreshToken
-        )
-
-        refreshToken.revogadoEm =
-            LocalDateTime.now()
-
-        refreshTokenRepository.save(
-            refreshToken
-        )
+        refreshToken.revogadoEm = LocalDateTime.now()
+        refreshTokenRepository.save(refreshToken)
     }
 }

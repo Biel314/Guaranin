@@ -15,25 +15,26 @@ class SecurityConfig(
 ) {
 
     @Bean
-    fun securityFilterChain(
-        http: HttpSecurity
-    ): SecurityFilterChain {
+    fun securityFilterChain(http: HttpSecurity): SecurityFilterChain {
 
         http
             .csrf { it.disable() }
-            .authorizeHttpRequests {
-
-                it.requestMatchers(
+            .authorizeHttpRequests { auth ->
+                auth.requestMatchers(
                     "/api/v1/auth/**",
                     "/api/v1/usuarios/new",
-                    "/usuario/**",
-                    "/mascote/**",
                     "/swagger-ui/**",
                     "/v3/api-docs/**",
                     "/swagger-ui.html"
                 ).permitAll()
 
-                it.anyRequest().authenticated()
+                // Endpoints web (Thymeleaf) - ajustar conforme necessidade
+                auth.requestMatchers(
+                    "/usuario/novo",
+                    "/mascote/novo"
+                ).permitAll()
+
+                auth.anyRequest().authenticated()
             }
             .httpBasic { it.disable() }
             .formLogin { it.disable() }

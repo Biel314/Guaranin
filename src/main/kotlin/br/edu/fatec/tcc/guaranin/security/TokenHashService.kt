@@ -1,20 +1,18 @@
 package br.edu.fatec.tcc.guaranin.security
 
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder
 import org.springframework.stereotype.Component
-import java.security.MessageDigest
 
 @Component
 class TokenHashService {
 
-    fun hashToken(
-        token: String
-    ): String {
+    private val encoder = BCryptPasswordEncoder(12)
 
-        return MessageDigest
-            .getInstance("SHA-256")
-            .digest(token.toByteArray())
-            .joinToString("") {
-                "%02x".format(it)
-            }
+    fun hashToken(token: String): String {
+        return encoder.encode(token)
+    }
+
+    fun verifyToken(rawToken: String, hashedToken: String): Boolean {
+        return encoder.matches(rawToken, hashedToken)
     }
 }

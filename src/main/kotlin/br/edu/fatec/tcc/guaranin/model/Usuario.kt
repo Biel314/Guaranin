@@ -26,6 +26,7 @@ import java.util.*
  * @property email e-mail único do usuário, usado como login.
  * @property password senha de acesso, write-only, com 8 a 72 caracteres.
  * @property usuarioURLs URLs monitoradas associadas ao usuário.
+ * @property perfis perfis/roles do usuário para autorização (ex: ROLE_USER, ROLE_ADMIN).
  * @property login alias de conveniência para [email], ignorado no JSON.
  */
 @Entity
@@ -83,10 +84,15 @@ class Usuario(
     //val historicoSessoes: MutableList<HistoricoSessoesUso> = mutableListOf(),
 
     @OneToMany(mappedBy = "usuario", cascade = [(CascadeType.ALL)], fetch = FetchType.LAZY)
-    val usuarioURLs: MutableList<UsuarioURL> = mutableListOf()
+    val usuarioURLs: MutableList<UsuarioURL> = mutableListOf(),
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "tb_usuario_perfil", joinColumns = [JoinColumn(name = "id_usuario")])
+    @Column(name = "perfil", length = 50)
+    var perfis: MutableSet<String> = mutableSetOf()
 ) {
     // Adicionei mutableListOf() dos mascotes ao construtor
-    constructor() : this(null, mutableListOf(), "", "", "", mutableListOf())
+    constructor() : this(null, mutableListOf(), "", "", "", mutableListOf(), mutableSetOf())
 
     /**
      * Alias de conveniência para [email], usado como login.
