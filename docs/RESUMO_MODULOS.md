@@ -235,7 +235,7 @@ Este documento descreve as responsabilidades de cada módulo/pacote da aplicaç�
 | `RefreshToken.kt` | Token de renovação de acesso |
 | `URLHistorico.kt` | Registro de acesso a URL monitorada |
 | `URLMonitorada.kt` | URL monitorada pelo usuário |
-| `Usuario.kt` | Usuário do sistema |
+| `Usuario.kt` | Usuário do sistema com suporte a múltiplos perfis (roles) via `MutableSet<String>` |
 | `UsuarioAplicativo.kt` | Associação usuário-aplicativo monitorado |
 | `UsuarioURL.kt` | Associação usuário-URL monitorada |
 
@@ -282,11 +282,11 @@ Este documento descreve as responsabilidades de cada módulo/pacote da aplicaç�
 ## 11. Segurança (`security/`)
 | Componente | Responsabilidade |
 |------------|------------------|
-| `JwtAuthenticationFilter.kt` | Filtro de autenticação JWT |
-| `JwtSecurityService.kt` | Serviço de operações de segurança JWT |
-| `JwtService.kt` | Geração e validação de tokens JWT |
-| `SecurityService.kt` | Serviço principal de segurança |
-| `TokenHashService.kt` | Hash de tokens para armazenamento seguro |
+| `JwtAuthenticationFilter.kt` | Filtro de autenticação JWT que extrai authorities do token e popula `SecurityContext` |
+| `JwtSecurityService.kt` | Implementação de `SecurityService` para obter ID do usuário autenticado e validar acesso a recursos |
+| `JwtService.kt` | Geração e validação de tokens JWT; **corrigida conversão de `perfis` (MutableSet) para List ao emitir claim `roles`** |
+| `SecurityService.kt` | Interface principal de operações de segurança (obter usuário logado, validar acesso) |
+| `TokenHashService.kt` | Hash seguro de tokens (refresh tokens) usando BCrypt para armazenamento no banco |
 
 ---
 
@@ -419,3 +419,11 @@ A aplicação segue uma arquitetura em camadas bem definida:
 6. **Camada Transversal** - Segurança, validação, exceções, mapeamento, configuração
 
 Cada domínio (usuário, aplicativo monitorado, URL monitorada, mascote, autenticação) é isolado em seus próprios pacotes, promovendo alta coesão e baixo acoplamento.
+
+### Atualizações Recentes (Segurança & Usuário)
+
+- **Modelo `Usuario`**: Campo `perfis` modelado como `MutableSet<String>` (via `@ElementCollection`) para suportar múltiplos roles simultâneos (ex: `ROLE_USER`, `ROLE_ADMIN`), evitando duplicatas e alinhado ao contrato do Spring Security (`Collection<GrantedAuthority>`).
+- **`JwtService.gerarToken()`**: Corrigida serialização do claim `roles` convertendo `usuario.perfis.toList()` — `Set` não faz *cast* direto para `List`.
+- **`JwtAuthenticationFilter`**: Extrai authorities do claim `roles` do JWT e cria `SimpleGrantedAuthority` para popular `SecurityContextHolder`.
+- **`TokenHashService`**: Isolado para hashing de refresh tokens com BCrypt (strength 12), separado do `PasswordEncoder` de senhas de usuário.
+- **`JwtSecurityService`**: Implementa `SecurityService` provendo `getUsuarioLogadoId()` (lê `authentication.name` = subject do JWT = user ID) e `validarUsuario()` com `AccessDeniedException` se IDs divergirem.
