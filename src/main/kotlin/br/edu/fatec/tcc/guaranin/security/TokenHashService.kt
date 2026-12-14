@@ -9,7 +9,7 @@ class TokenHashService {
     private val encoder = BCryptPasswordEncoder(12)
 
     fun hashToken(token: String): String {
-        return encoder.encode(token)
+        return encoder.encode(token)!!
     }
 
     fun verifyToken(rawToken: String, hashedToken: String): Boolean {
