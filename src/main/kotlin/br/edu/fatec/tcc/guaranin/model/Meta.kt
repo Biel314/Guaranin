@@ -4,17 +4,24 @@ import jakarta.persistence.*
 import jakarta.validation.constraints.Size
 import jakarta.validation.constraints.Max
 import jakarta.validation.constraints.Min
-import java.util.UUID
+import java.util.*
 
 @Entity
 @Table(
     name = "tb_meta",
+    indexes = [
+        Index(name = "idx_meta_by_usuario", columnList = "id_usuario"),
+    ]
 )
 class Meta(
     @Id
     @Column(name = "id_meta", nullable = false)
     @GeneratedValue(strategy = GenerationType.AUTO)
     var id: UUID? = null,
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario", nullable = false)
+    var usuario: Usuario? = null,
 
     @Column(nullable = false)
     @Size(min = 3, max = 50, message = "O nome da meta deve ter entre 3 e 50 caracteres")
@@ -39,5 +46,5 @@ class Meta(
     @field:Max(value = 120, message = "O tempo de uso deve ser de no máximo 120 minutos (2 horas)")
     var tempoUso: Int
 ) {
-    constructor() : this(null, "", "", 0, 0, 0)
+    constructor() : this(null, null, "", "", 0, 0, 0)
 }

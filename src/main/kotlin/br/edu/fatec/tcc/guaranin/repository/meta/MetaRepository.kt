@@ -1,9 +1,12 @@
 package br.edu.fatec.tcc.guaranin.repository.meta
 
 import br.edu.fatec.tcc.guaranin.model.Meta
+import org.springframework.data.domain.Page
+import org.springframework.data.domain.Pageable
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.stereotype.Repository
-import java.util.UUID
+import java.util.*
+
 
 /**
  * Repositório de persistência para a entidade [Meta].
@@ -22,5 +25,13 @@ import java.util.UUID
 @Repository
 interface MetaRepository : JpaRepository<Meta, UUID> {
 
-    fun findByTitulo(titulo: String): List<Meta>
+    fun findByTitulo(titulo: String?): Optional<Meta>
+
+    fun findAllByUsuarioIdAndTituloContainingIgnoreCase(usuarioId: UUID, titulo: String, pageable: Pageable): Page<Meta>
+
+    fun findAllByTituloContainingIgnoreCase(titulo: String, pageable: Pageable): Page<Meta>
+
+    fun findByUsuarioId(usuarioId: UUID): Optional<Meta>
+
+    fun findByUsuarioId(usuarioId: UUID, pageable: Pageable): Page<Meta>
 }

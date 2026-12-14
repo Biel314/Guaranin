@@ -5,7 +5,7 @@ spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:guaranin}?createDatabaseIfNotExist=true
-    username: ${DB_USERNAME:gabsrou}
+    username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:}
 
   data:
