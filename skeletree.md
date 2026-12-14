@@ -10,6 +10,7 @@ Guaranin/
     C2_v1.0.png
     C3_v1.0.png
     DER_v1.0.jpg
+    RESUMO_MODULOS.md
     Use-Cases_v1.0.png
   src/
     main/
@@ -237,6 +238,7 @@ Guaranin/
   package.json
   pom.xml
   README.md
+  skeletree.md
 ```
 
 ---
