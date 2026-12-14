@@ -32,7 +32,7 @@ class JwtService(
             .withAudience(audience)
             .withSubject(usuario.id.toString())
             .withClaim("email", usuario.email)
-            .withClaim("roles", usuario.perfis?.toList() as List<String>? ?: emptyList())
+            .withClaim("roles", usuario.perfis.toList())
             .withIssuedAt(now)
             .withNotBefore(now)
             .withExpiresAt(now.plusSeconds(accessTokenTimeoutSeconds))
