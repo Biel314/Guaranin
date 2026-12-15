@@ -10,7 +10,6 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ""
       MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
-      MYSQL_DATABASE: "guaranin"
     volumes:
       - "guaranin_mysql_data:/var/lib/mysql"
 
